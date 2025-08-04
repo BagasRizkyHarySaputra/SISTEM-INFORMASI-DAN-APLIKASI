@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identifikasi Sistem Informasi TikTok</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: linear-gradient(135deg, #ff0050 0%, #00f5ff 50%, #ffed4e 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,0,80,0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Header styling */
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header-section h1 {
+            background: linear-gradient(45deg, #ff0050, #00f5ff, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, rgba(255,0,80,0.1), rgba(0,245,255,0.1));
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 2px solid rgba(255,0,80,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0,245,255,0.2), transparent);
+            animation: slideRight 2s infinite;
+        }
+        
+        @keyframes slideRight {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .info-card p {
+            margin: 8px 0;
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        th, td {
+            border: 2px solid #ff0050;
+            padding: 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #ff0050, #00f5ff);
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            font-size: 0.9em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .system-type {
+            background: linear-gradient(135deg, #ffed4e, #ff0050);
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .tiktok-row {
+            background: linear-gradient(135deg, rgba(255,237,78,0.2), rgba(0,245,255,0.2));
+            transition: all 0.3s ease;
+        }
+        
+        .tiktok-row:hover {
+            background: linear-gradient(135deg, rgba(255,237,78,0.4), rgba(0,245,255,0.4));
+            transform: scale(1.01);
+        }
+        
+        td {
+            line-height: 1.4;
+        }
+
+        /* Styling untuk contoh gambar */
+        .examples-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255,0,80,0.1), rgba(0,245,255,0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(255,0,80,0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .examples-section h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+            background: linear-gradient(45deg, #ff0050, #00f5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .example-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 2px solid rgba(255,0,80,0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-color: rgba(255,0,80,0.5);
+        }
+        
+        .example-card h3 {
+            color: #ff0050;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .example-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff0050, #00f5ff, #ffed4e);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .example-image img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .example-image img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .example-image br + text,
+        .example-image::after {
+            color: white;
+            font-size: 1em;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* Fallback jika gambar tidak load */
+        .example-image img[src=""],
+        .example-image img:not([src]),
+        .example-image img[src="web.jpeg"]:not([alt]),
+        .example-image img[src="desktop.jpeg"]:not([alt]),
+        .example-image img[src="mobile.jpeg"]:not([alt]) {
+            display: none;
+        }
+
+        .example-image:has(img[src=""]),
+        .example-image:has(img:not([src])),
+        .example-image:has(img[src="web.jpeg"]:not([alt])),
+        .example-image:has(img[src="desktop.jpeg"]:not([alt])),
+        .example-image:has(img[src="mobile.jpeg"]:not([alt])) {
+            background: linear-gradient(135deg, #ff0050, #00f5ff, #ffed4e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Modal untuk memperbesar gambar */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            animation: zoomIn 0.3s;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #bbb;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes zoomIn {
+            from {transform: translate(-50%, -50%) scale(0);}
+            to {transform: translate(-50%, -50%) scale(1);}
+        }
+        
+        .example-description {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        /* Table tanggapan */
+        .response-section {
+            margin-top: 40px;
+        }
+        
+        .response-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            background: linear-gradient(45deg, #ff0050, #00f5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+        
+        .response-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .response-table th {
+            background: linear-gradient(135deg, #ff0050, #ffed4e);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .response-table td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        
+        .response-table tr:nth-child(even) {
+            background: rgba(255,237,78,0.1);
+        }
+        
+        .response-table tr:hover {
+            background: rgba(0,245,255,0.1);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-section h1 {
+                font-size: 2em;
+            }
+            
+            .info-card {
+                padding: 15px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1>🎵 Identifikasi Sistem Informasi Media Sosial 🎵</h1>
+            <div class="student-info">
+                <div class="info-card">
+                    <p><strong>Nama</strong> : Bagas Rizky Hary Saputra</p>
+                    <p><strong>Absen</strong> : 06</p>
+                    <p><strong>Kelas</strong> : XI SIJA 2</p>
+                </div>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>JENIS SISTEM INFORMASI</th>
+                    <th>ALAMAT WEB/NAMA APLIKASI</th>
+                    <th>HARDWARE</th>
+                    <th>SOFTWARE</th>
+                    <th>BRAINWARE</th>
+                    <th>DATA</th>
+                    <th>PROSES/PROSEDUR</th>
+                    <th>JARINGAN KOMUNIKASI</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="system-type">WEB</td>
+                    <td class="tiktok-row">www.tiktok.com</td>
+                    <td class="tiktok-row">Komputer, laptop, server TikTok/ByteDance</td>
+                    <td class="tiktok-row">Browser web (Chrome, Firefox, Safari), sistem operasi</td>
+                    <td class="tiktok-row">Pengguna TikTok, admin, developer ByteDance</td>
+                    <td class="tiktok-row">Video pendek, musik, efek, komentar, like, profil pengguna</td>
+                    <td class="tiktok-row">Cara upload video, cara memberi komentar, cara follow/unfollow</td>
+                    <td class="tiktok-row">Internet, WiFi, jaringan seluler</td>
+                </tr>
+                <tr>
+                    <td class="system-type">APLIKASI DESKTOP</td>
+                    <td class="tiktok-row">TikTok untuk Windows (Microsoft Store)</td>
+                    <td class="tiktok-row">Komputer desktop, laptop Windows</td>
+                    <td class="tiktok-row">Aplikasi TikTok Windows, Windows 10/11</td>
+                    <td class="tiktok-row">Pengguna TikTok, content creator</td>
+                    <td class="tiktok-row">Video, musik, direct message, notifikasi</td>
+                    <td class="tiktok-row">Cara posting video, cara mengelola direct message</td>
+                    <td class="tiktok-row">Internet, koneksi broadband</td>
+                </tr>
+                <tr>
+                    <td class="system-type">APLIKASI MOBILE</td>
+                    <td class="tiktok-row">TikTok (Android/iOS)</td>
+                    <td class="tiktok-row">Smartphone, tablet, kamera smartphone</td>
+                    <td class="tiktok-row">Aplikasi TikTok mobile, Android/iOS</td>
+                    <td class="tiktok-row">Pengguna mobile, tiktoker, kreator konten</td>
+                    <td class="tiktok-row">Video pendek, musik, efek AR, filter, duet, trending</td>
+                    <td class="tiktok-row">Cara merekam video, cara edit dengan efek, cara duet</td>
+                    <td class="tiktok-row">Internet, 4G/5G, WiFi mobile</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Section Contoh Gambar -->
+        <div class="examples-section">
+            <h2>📱 Contoh Tampilan TikTok di Berbagai Platform</h2>
+            
+            <div class="examples-grid">
+                <!-- Web Version -->
+                <div class="example-card">
+                    <h3>🌐 TikTok Web</h3>
+                    <div class="example-image">
+                        <img src="web.jpeg" 
+                             alt="TikTok Web Interface" 
+                             onclick="openModal(this)">
+                        <div style="color: white; font-weight: bold; margin-top: 8px;">www.tiktok.com</div>
+                    </div>
+                    <div class="example-description">
+                        Tampilan TikTok di browser web dengan interface yang dioptimalkan untuk layar desktop. 
+                        Menampilkan video dalam format landscape dengan sidebar navigasi dan panel komentar.
+                    </div>
+                </div>
+
+                <!-- Desktop App -->
+                <div class="example-card">
+                    <h3>💻 TikTok Desktop App</h3>
+                    <div class="example-image">
+                        <img src="desktop.jpeg" 
+                             alt="TikTok Desktop App" 
+                             onclick="openModal(this)">
+                        <div style="color: white; font-weight: bold; margin-top: 8px;">Windows Store App</div>
+                    </div>
+                    <div class="example-description">
+                        Aplikasi native Windows dengan notifikasi push dan akses offline. 
+                        Interface yang clean dengan fokus pada konsumsi konten dan interaksi pengguna.
+                    </div>
+                </div>
+
+                <!-- Mobile App -->
+                <div class="example-card">
+                    <h3>📱 TikTok Mobile App</h3>
+                    <div class="example-image">
+                        <img src="mobile.jpeg" 
+                             alt="TikTok Mobile App" 
+                             onclick="openModal(this)">
+                        <div style="color: white; font-weight: bold; margin-top: 8px;">Android/iOS App</div>
+                    </div>
+                    <div class="example-description">
+                        Platform utama TikTok dengan fitur lengkap: kamera terintegrasi, efek AR, 
+                        filter musik, dan editing tools untuk membuat konten video pendek yang viral.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal untuk memperbesar gambar -->
+        <div id="imageModal" class="modal" onclick="closeModal()">
+            <span class="close">&times;</span>
+            <img class="modal-content" id="modalImage">
+        </div>
+    </div>
+
+    <script>
+        function openModal(img) {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("modalImage");
+            modal.style.display = "block";
+            modalImg.src = img.src;
+        }
+
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+
+        // Tutup modal dengan tombol Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Animasi card saat scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.6s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.example-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
